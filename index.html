@@ -1,7 +1,10 @@
 <!doctype html>
 <html lang="en">
 <head>
-<link rel="icon" href="data:,">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#000000">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Next365</title>
@@ -15,8 +18,19 @@
 <button id="go">Log in</button><button id="swap">New here? Create an account</button><button id="forgot">Forgot password?</button>
 <div id="msg" role="status">Loading…</div></section></div>
 <main hidden>
-<header><h1>Next365</h1><span id="who"></span> <button id="out" class="no">Log out</button><div id="status">Loading your planner…</div></header>
+<header><h1>Next365</h1><span id="who"></span> <button id="gear" class="no">⚙ Settings</button> <button id="out" class="no">Log out</button><div id="status">Loading your planner…</div></header>
 <div id="missed" hidden>A broken streak isn't a failed year. Restart the next day.</div>
+<section id="settings" class="no" hidden><h2>Settings</h2>
+<div class="row"><input id="pname" placeholder="Username" maxlength="30" style="flex:1;min-width:0"><button id="psave">Save name</button></div>
+<div class="row"><span id="pemail" style="flex:1"></span><button id="preset">Change password</button></div>
+<h2>Daily reminder</h2>
+<div class="row"><label for="rtime">Time</label><input id="rtime" type="time"></div>
+<div class="row" style="flex-wrap:wrap"><button id="allow">Allow notifications</button><button id="gcal">Add to Google Calendar</button><button id="ics">Download calendar reminder</button></div>
+<p>App notifications work only while Next365 is open or running in the background. For a reminder that also works when it is closed, add it to your calendar.</p>
+<h2>Home screen</h2>
+<div class="row"><button id="install">Add app to home screen</button></div>
+<p>This adds the Next365 icon. A dots widget is not available in the web version.</p>
+<div id="smsg" role="status"></div></section>
 <div class="two">
 <section><h2>Daily log</h2><input type="date" id="date" min="2027-01-01" max="2027-12-31" aria-label="Date"><div id="checks"></div>
 <div class="row no" style="flex-wrap:wrap"><input id="new" placeholder="New habit" maxlength="40" style="flex:1;min-width:0"><input id="newwhy" placeholder="Why this habit?" maxlength="120" style="flex:2;min-width:160px"><button id="add">Add</button></div></section>
@@ -31,5 +45,6 @@
 <section><h2>Journal</h2><div class="row no"><select id="jtype" aria-label="Entry type"><option value="month">Month</option><option value="date">Day</option></select><input id="jkey" type="month" aria-label="Journal date"></div><textarea id="jtext" rows="7" placeholder="Write here. It saves automatically."></textarea><div id="jlist" class="row no" style="flex-wrap:wrap"></div></section>
 </main>
 <script src="app.js"></script>
+<script src="settings.js"></script>
 </body>
 </html>

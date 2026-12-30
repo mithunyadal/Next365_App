@@ -65,11 +65,12 @@ function pop(box,h){
   b.style.left=Math.max(8,r.left-8)+'px';b.style.top=(r.bottom+scrollY+8)+'px';
   b.onclick=()=>b.remove();document.body.append(b);why_timer=setTimeout(()=>b.remove(),4000);
 }
-function celebrate(){
+const MILESTONES=[20,50,100,150,200,250,300,365];
+function celebrate(message){
   setTimeout(()=>beep([523,659,784,1047]),150);
   const party=el('div',{id:'party'});
   for(let i=0;i<40;i++){const c=el('span',{textContent:['\u{1F389}','\u2728','\u{1F38A}','\u2B50'][i%4]});c.style.left=Math.random()*95+'%';c.style.animationDelay=Math.random()+'s';party.append(c)}
-  party.append(el('div',{textContent:'Congratulations! All habits done today \u{1F3C6}'}));
+  party.append(el('div',{textContent:message||'Congratulations! All habits done today \u{1F3C6}'}));
   party.onclick=()=>party.remove();document.body.append(party);setTimeout(()=>party.remove(),4000);
 }
 function render(){
@@ -78,7 +79,10 @@ function render(){
   const locked=!ready||sel!==today;
   $('checks').replaceChildren(...S.habits.map(h=>{
     const row=el('div',{className:'row'}),lab=el('label'),box=el('input',{type:'checkbox',checked:has(sel,h.id),disabled:locked});
-    box.onchange=()=>{if(newDay())return;const day=sel,on=box.checked;beep(on?[880]:[440]);if(on)pop(box,h);else $('why')?.remove();change(s=>{const set=new Set(s.log[day]||[]);on?set.add(h.id):set.delete(h.id);s.log[day]=[...set];if(on){s.freeze||={};s.freeze[day]=(s.freeze[day]||[]).filter(x=>x!==h.id)}});if(on&&S.habits.every(x=>has(day,x.id)))celebrate()};
+    box.onchange=()=>{if(newDay())return;const day=sel,on=box.checked;beep(on?[880]:[440]);if(on)pop(box,h);else $('why')?.remove();change(s=>{const set=new Set(s.log[day]||[]);on?set.add(h.id):set.delete(h.id);s.log[day]=[...set];if(on){s.freeze||={};s.freeze[day]=(s.freeze[day]||[]).filter(x=>x!==h.id)}});if(!on)return;
+      const n=streaks(h.id)[0],key=h.id+':'+n;
+      if(MILESTONES.includes(n)&&!(S.miles||{})[key]){change(s=>{s.miles||={};s.miles[key]=day});celebrate('New milestone! '+n+'-day streak: '+h.name+' \u{1F3C5}')}
+      else if(S.habits.every(x=>has(day,x.id)))celebrate()};
     lab.append(box,' '+h.name);
     const del=el('button',{textContent:'×',className:'no',title:'Remove habit',disabled:!ready});
     del.onclick=()=>{if(del.textContent==='×'){del.textContent='Remove?';return}change(s=>{s.habits=s.habits.filter(x=>x.id!==h.id)})};
@@ -195,7 +199,7 @@ async function start(){
     if(!user)return;
     $('auth').hidden=true;document.querySelector('main').hidden=false;
     $('who').textContent=user.displayName||newName;
-    ref=fs.doc(db,'users',user.uid);
+    ref=fs.doc(db,'users',user.uid);window.session={A,auth,user};
     try{S=await latest();ready=true;$('status').textContent='Ready. Changes save automatically.'}
     catch(e){$('status').textContent='Could not load your data. Check your internet and Firestore rules, then reload.'}
     render();goals();
