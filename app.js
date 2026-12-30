@@ -3,7 +3,7 @@ const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const shift=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)};
 let today=iso(new Date());
-const first=()=>today<'2027-01-01'?'2026-12-01':'2027-01-01';
+const first=()=>'2027-01-01';
 let sel=today<first()?first():today>'2027-12-31'?'2027-12-31':today;
 let S={habits:[{id:'a',name:'Code 1 hour'},{id:'b',name:'Solve 1 problem'},{id:'c',name:'Exercise'},{id:'d',name:'Read'}],log:{},freeze:{},goals:{}};
 let ref=null,fs=null,db=null,ready=false,queue=Promise.resolve();
